@@ -1,0 +1,41 @@
+{% extends "base_weather.html" %}
+
+{% block title %}Current Weather{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm text-center">
+    <h2 class="card-title mb-4">Check Weather</h2>
+    <form method="POST" action="{{ url_for('index') }}" class="mb-4">
+        <div class="input-group mb-3">
+            <input type="text" class="form-control form-control-lg" placeholder="Enter city name (e.g., London)" 
+                   aria-label="City name" name="city_name" value="{{ city_name_input or '' }}" required>
+            <button class="btn btn-primary btn-lg" type="submit"><i class="fas fa-search me-2"></i>Get Weather</button>
+        </div>
+    </form>
+
+    {% if weather %}
+    <div class="card current-weather-card text-white p-4 mb-4">
+        <h3 class="card-title mb-3">Current Weather in {{ weather.city }}</h3>
+        <div class="d-flex justify-content-center align-items-center mb-3">
+            {% if weather.icon %}
+                <img src="{{ url_for('static', filename='images/icons/' + weather.icon) }}" alt="Weather Icon" class="weather-icon me-3">
+            {% endif %}
+            <div>
+                <p class="display-4 mb-0">{{ weather.temperature }}°C</p>
+                <p class="lead">{{ weather.condition }}</p>
+            </div>
+        </div>
+        <div class="row text-center">
+            <div class="col-6">
+                <p class="mb-0"><i class="fas fa-water me-2"></i>Humidity: {{ weather.humidity }}%</p>
+            </div>
+            <div class="col-6">
+                <p class="mb-0"><i class="fas fa-wind me-2"></i>Wind: {{ weather.wind_speed }} km/h</p>
+            </div>
+        </div>
+        <hr class="my-3">
+        <a href="{{ url_for('weather_detail', city=weather.city) }}" class="btn btn-outline-light mt-3"><i class="fas fa-info-circle me-2"></i>View Full Forecast</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
